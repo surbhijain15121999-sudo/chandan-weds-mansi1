@@ -1,0 +1,40 @@
+body{background:#fbf5e7}
+main{width:min(100vw,50.15dvh);margin:auto;--u: min(1vw,.5015dvh)}
+.sky{background-image:url(portrait.png)}
+section{inset:0;display:block}
+section>*{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;margin:0}
+#logo{top:28.4%;translate:-50% -50%;width:76%;height:auto;aspect-ratio:1}
+#logo img{height:auto}
+section h1{top:44.8%;font-size:5.7em;font-size:calc(5.7 * var(--u));color:#a75b0d;letter-spacing:.055em}
+section h1 em{font-size:1.5em}
+section svg{top:53%;width:28%}
+section h2{top:57.7%;font-size:calc(10.4 * var(--u));color:#ae5421}
+section p{top:65.4%;font-size:calc(3.3 * var(--u));letter-spacing:.11em;color:#a57554}
+b{top:92%}
+main article{transition:none;background-size:440px auto;background-attachment:fixed;position:fixed;inset:0;overflow:auto;display:block;background:#fbf5e7;z-index:5}
+
+.sheet{position:relative;margin:auto;width:min(100%,max(50dvh,390px));aspect-ratio:1/2}
+.part{position:absolute;inset:0;background-size:100% 100%;pointer-events:none}
+
+
+.open .part{animation:rise .78s cubic-bezier(.2,.65,.3,1) calc(.48s + var(--n)*.36s) both}
+@keyframes rise{from{opacity:0;transform:translateY(3%)}to{opacity:1;transform:none}}
+.sheet button{position:absolute;margin:0;padding:0;border:none;z-index:1}
+.back{left:7%;top:8%;width:70%;height:20%}
+.details{left:18%;top:87.8%;width:64%;height:6%;border-radius:99px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+
+dialog{border:4px double #c18931;background:#fff6e2;color:#79151b;padding:32px;font:20px/1.7 Georgia}
+dialog::backdrop{background:#33140077}
+dialog a{color:inherit;font-size:16px}
+dialog button{display:block;margin:18px auto 0;padding:8px 20px;background:#88121a;color:white;border-radius:20px}
+#family{position:fixed;inset:0;overflow:auto;background:#fff7e8;z-index:10;outline:none}
+.card{position:relative;margin:auto;width:min(100%,max(50.15dvh,390px));aspect-ratio:888/1771}
+.card canvas{position:absolute;top:0;left:0;width:100%;pointer-events:none}
+.branch{animation:sway ease-in-out infinite alternate}
+.line{animation:arrive .72s ease-out both}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes arrive{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+.card button{position:absolute;inset:0 35% auto;height:11%;z-index:1}
+#music{position:fixed;right: max(12px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:20;width:38px;height:38px;border-radius:50%;color:#874817;background:#fff8eae6;border:1px solid #bd904b;font:21px Georgia}
+#music[aria-pressed=false]:after{content:"";position:absolute;width:23px;height:2px;background:currentColor;top:17px;left:7px;transform:rotate(-45deg)}

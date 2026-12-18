@@ -1,0 +1,144 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Chandan & Mansi | Wedding Invitation</title>
+<style>
+@font-face{font-family:Names;src:url(names.ttf)}
+@font-face{font-family:Script;src:url(script.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#ffece2;color:#964510;text-align:center;overflow:hidden}
+main{position:relative;height:100dvh;overflow:hidden;--u:min(1dvh,1.55vw)}
+.sky{position:absolute;inset:-1%;background:url(garden.png) center/100% 100%;animation:breeze 17s ease-in-out infinite alternate}
+@keyframes breeze{to{transform:scale(1.018) translateX(.4%)}}
+section,article{position:absolute;inset:0 0 36%;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .65s}
+button{background:none;border:none;color:inherit;cursor:pointer;padding:0}
+#logo{width:calc(33 * var(--u));animation:zoom 1.45s cubic-bezier(.2,.75,.25,1) both}
+img{display:block;width:100%;transition:transform .5s}button:hover img{transform:scale(1.045)}
+@keyframes zoom{from{opacity:0;transform:scale(1.85)}35%{opacity:1}to{transform:scale(1)}}
+h1,h2,p{margin:0;font-weight:400}
+h1{font:calc(4.65 * var(--u)) Names;letter-spacing:.055em;color:#934a06}
+em{font:1.35em Script;vertical-align:-.05em;margin:0 .12em}
+svg{width:calc(17 * var(--u));margin:1.5dvh auto 2dvh;fill:currentColor}
+h2{font:calc(8 * var(--u))/1.2 Script;color:#a74b1a}
+p,article button{font: max(12px,calc(1.86 * var(--u))) Arial;letter-spacing:.105em;color:#834923;margin-top:1dvh}
+section>*:not(button){animation:fade 1s 1.4s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+article{opacity:0;gap:2dvh}
+article p{line-height:1.9}
+article button{border-bottom:1px solid;padding:6px}
+.open section{opacity:0}.open article{opacity:1;transition-delay:.65s}
+[inert]{pointer-events:none}
+i{position:absolute;top:-4%;width:10px;height:7px;background:linear-gradient(130deg,#ffb0a2,#fff0e0);border-radius:90% 10% 70% 25%;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{0%{transform:translate(0,0)}40%{transform:translate(6vw,42dvh) rotate(195deg) rotateX(135deg)}100%{transform:translate(-3vw,105dvh) rotate(520deg) rotateX(340deg)}}
+b{position:absolute;top:86%;left:46%;width:8%;height:.45%;background:white;filter:blur(2px);animation:ripple 2s infinite}
+@keyframes ripple{from{transform:scaleX(.2);opacity:0}50%{opacity:.9}to{transform:scaleX(1.4);opacity:0}}
+@media(max-aspect-ratio:4/5){
+.sky{background-image:url(portrait.png)}
+section,article{bottom:23%}
+main{--u:min(1dvh,2.18vw)}
+#logo{width:calc(36 * var(--u))}
+h1{font-size:calc(5.45 * var(--u))}
+svg{margin:3dvh auto;width:28vw}
+h2{font-size:calc(9 * var(--u))}
+p{font-size:3.25vw}
+b{top:92%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}i,b{display:none}}
+</style><link rel=stylesheet href=invite.css>
+<main><div class=sky><b></b></div>
+<section><button id=logo aria-label="Open wedding invitation"><img src=logo.png alt="CM"></button>
+<h1>Chandan <em>&amp;</em> Mansi</h1>
+<svg viewBox="0 0 180 17" aria-hidden=true><path id=leaf d="M0 8.5L56 8L56 9ZM58 8.5Q65 8 68 4Q73 8 82 8.5Q73 9 68 13Q65 9 58 8.5M68 0Q75 0 83 8Q76 6 68 0M68 17Q75 17 83 9Q76 11 68 17"/><use href="#leaf" transform="translate(180) scale(-1 1)"/><path d="M85 8.5Q90 8 90 3Q90 8 95 8.5Q90 9 90 14Q90 9 85 8.5"/></svg>
+<h2>You’re Invited</h2><p>Tap the logo to open your invitation.</p></section>
+<article inert aria-label="Wedding invitation">
+<div class="sheet">
+<button class="back" aria-label="Return to cover"></button>
+<span class="sr">Together with our families we invite you to celebrate the wedding of Chandan with Mansi. Join us to celebrate on 11th–12th February 2027 at Varay Grande, Ujjain.</span>
+<button class="details" aria-label="Click for Details"></button>
+</div></article>
+<div id="family" tabindex="-1" hidden role="region" aria-label="Wedding ceremony">
+<div class="card"><button aria-label="Back to invitation"></button>
+<span class="sr">Shree Ganeshaya Namah. With the divine blessings of God, we joyfully invite you to celebrate the wedding ceremony of Chandan, S/O Mrs. Premlata and Mr. Nawal Tibrewal, Gr. S/O Late Mrs. Geeta Devi and Mr. Shivnathrai Tibrewal, with Mansi, D/O Mrs. Manisha and Mr. Gopal Saraf, Gr. D/O Late Mrs. Leela Devi and Late Mr. Shambu Prasad Saraf. Tibrewal and Saraf Family.</span></div></div>
+<script>
+const main=document.querySelector('main'),cover=document.querySelector('section'),inside=document.querySelector('article')
+const sheet=document.querySelector('.sheet')
+const parts=[
+'0 0 400 0 400 280 337 280 320 260 304 255 270 220 248 241 222 251 206 273 184 284 0 301',
+'170 283 205 270 221 249 248 240 270 218 305 254 321 258 340 278 400 278 400 485 256 485 242 468 216 466 209 444 185 423 176 398',
+'0 300 176 294 179 401 187 421 211 443 217 463 198 483 201 514 217 527 217 675 0 675',
+'194 481 215 461 241 462 258 480 258 527 216 529 194 513',
+'216 526 257 526 257 484 400 484 400 675 218 675',
+'0 675 400 675 400 702 0 702',
+'0 702 400 702 400 753 0 753',
+'0 753 400 753 400 800 0 800']
+const artwork=new Image()
+artwork.onload=()=>{
+ const w=artwork.naturalWidth,h=artwork.naturalHeight
+ const canvas=document.createElement('canvas')
+ canvas.width=w;canvas.height=h
+ const ctx=canvas.getContext('2d',{willReadFrequently:true})
+ ctx.drawImage(artwork,0,0)
+ const pixels=ctx.getImageData(0,0,w,h)
+ const paper=document.createElement('canvas')
+ paper.width=w;paper.height=200
+ const tile=paper.getContext('2d')
+ tile.drawImage(artwork,0,0)
+ tile.translate(0,200);tile.scale(1,-1)
+ tile.drawImage(artwork,0,0,w,100,0,0,w,100)
+ inside.style.backgroundImage='url('+paper.toDataURL()+')'
+ // Keep the pale interiors opaque while removing the paper around each object.
+ ctx.clearRect(0,0,w,h)
+ ctx.save()
+ ctx.scale(w/400,h/800)
+ ctx.fill(new Path2D('M67 279V139Q69 125 87 114L170 73L255 114Q273 122 272 140V271L185 279Z M185 465V307L206 276L236 253L267 234L318 271L349 307V465Z'))
+ ctx.beginPath();ctx.ellipse(129,477,80,85,0,0,Math.PI*2);ctx.fill()
+ ctx.restore()
+ const solid=ctx.getImageData(0,0,w,h).data
+ const d=pixels.data
+ for(let k=0;k<d.length;k+=4){
+   const chroma=Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2])
+   d[k+3]=Math.max(solid[k+3],255*Math.max((chroma-29)/18,(209-d[k+1])/36))
+ }
+ ctx.putImageData(pixels,0,0)
+ const foreground='url('+canvas.toDataURL()+')'
+ // Complete the covered corner using the matching left fold of the envelope.
+ const envelope=document.createElement('canvas')
+ envelope.width=w;envelope.height=h
+ const fold=envelope.getContext('2d')
+ fold.scale(w/400,h/800)
+ fold.drawImage(canvas,0,0,400,800)
+ fold.save()
+ fold.clip(new Path2D('M211 239L267 221L274 236V293H174V267Z'))
+ fold.clearRect(170,220,110,80)
+ fold.translate(338,0);fold.scale(-1,1)
+ fold.drawImage(canvas,0,0,400,800)
+ fold.restore()
+ fold.clearRect(272,234,128,65)
+ fold.clearRect(0,290,400,510)
+ const wholeEnvelope='url('+envelope.toDataURL()+')'
+ parts.forEach((coords,i)=>{
+ const layer=document.createElement('div')
+ const nums=coords.split(' ').map(Number)
+ const points=[]
+ for(let j=0;j<nums.length;j+=2) points.push(nums[j]/4+'% '+nums[j+1]/8+'%')
+ layer.className='part';layer.style.backgroundImage=i===0?wholeEnvelope:foreground
+ layer.style.clipPath='polygon('+points.join(',')+')'
+ if(i===0) layer.style.clipPath='none'
+ if(i===1) layer.style.clipPath='polygon(44% 39%,45% 36.5%,48% 34.5%,51% 33.8%,53% 31.9%,56.4% 31.2%,58% 30%,61% 29.5%,65% 29%,67% 27.9%,69% 29%,76% 30%,80% 31%,90% 36%,94% 60%,64% 60.6%,60% 58.5%,54% 58.25%,52% 55.5%,46% 52%,44% 50%)'
+ layer.style.setProperty('--n',i===0?0:i+1.8)
+ sheet.append(layer)
+})
+ sheet.classList.add('ready')
+}
+artwork.src='invite.png'
+function show(open){
+ if(open){inside.scrollTop=0;if(!location.hash)history.pushState(null,'','#invitation')}else if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+ main.classList.toggle('open',open)
+ cover.inert=open; inside.inert=!open
+ ;(open?inside:cover).querySelector('button').focus({preventScroll:true})
+}
+cover.querySelector('button').onclick=()=>show(true)
+inside.querySelector('button').onclick=()=>show(false)
+for(let j=0;j<12;j++){
+ const petal=document.createElement('i')
+ petal.style.cssText='left:'+Math.random()*100+'%;animation-duration:'+(11+Math.random()*13)+'s;animation-delay:-'+Math.random()*24+'s;scale:'+(Math.random()+.45)
+ main.append(petal)
+}
+</script><script src="family.js"></script></main><button id="music" aria-label="Play music" aria-pressed="false">♫</button><script src="music.js"></script></html>
